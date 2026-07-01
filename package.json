@@ -1,0 +1,23 @@
+{
+  "name": "crafternauta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "build": "tsdown",
+    "start": "bun run dist/index.mjs",
+    "register": "bun run src/scripts/register-commands.ts",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsdown": "^0.16.5",
+    "typescript": "^5"
+  }
+}
