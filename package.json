@@ -9,7 +9,8 @@
     "build": "tsdown",
     "start": "bun run dist/index.mjs",
     "register": "bun run src/scripts/register-commands.ts",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "bun test"
   },
   "dependencies": {
     "discord.js": "^14.16.3",
