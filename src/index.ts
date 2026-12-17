@@ -10,7 +10,9 @@ const client = new Client({
 	intents: [
 		GatewayIntentBits.Guilds,
 		GatewayIntentBits.GuildMembers, // privileged — enable "Server Members" in the portal
+		GatewayIntentBits.GuildMessages,
 		GatewayIntentBits.GuildMessageReactions,
+		GatewayIntentBits.MessageContent, // privileged — enable "Message Content" in the portal
 	],
 	// Reactions/joins on uncached objects arrive partial; declare so we can fetch.
 	partials: [

@@ -4,11 +4,13 @@ import { onReactionRole } from "./reaction-roles";
 import { onReady } from "./ready";
 import { onStarboard } from "./starboard";
 import { onGuildMemberAdd } from "./welcome";
+import { registerSpamHandler } from "./spam";
 
 // ─── Event wiring ─────────────────────────────────────────────────────────
 // Single place that binds Gateway events to their handlers.
 
 export function registerEventHandlers(client: Client): void {
+	registerSpamHandler(client);
 	client.once(Events.ClientReady, (c) => onReady(c));
 
 	client.on(Events.GuildMemberAdd, (member) => onGuildMemberAdd(member));

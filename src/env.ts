@@ -10,6 +10,16 @@ const schema = z.object({
 	DISCORD_GUILD_ID: z.string().min(1, "DISCORD_GUILD_ID is required"),
 	// Optional: role auto-assigned to new members on join (🚀 Crafternauta).
 	WELCOME_ROLE_ID: z.string().optional(),
+	ANTI_SPAM_BURST_COUNT: z.coerce.number().int().positive().max(100).default(8),
+	ANTI_SPAM_BURST_WINDOW_MS: z.coerce
+		.number()
+		.int()
+		.positive()
+		.max(600_000)
+		.default(10_000),
+	ANTI_SPAM_REPEAT_THRESHOLD: z.coerce.number().int().positive().max(20).default(3),
+	ANTI_SPAM_MAX_USER_MENTIONS: z.coerce.number().int().positive().max(50).default(5),
+	ANTI_SPAM_MAX_ROLE_MENTIONS: z.coerce.number().int().positive().max(50).default(3),
 });
 
 const parsed = schema.safeParse(process.env);
